@@ -1,0 +1,63 @@
+=====================================================
+  COPY THESE LINES TO YOUR .env FILE
+=====================================================
+
+IMPORTANT: Open your .env file and UPDATE/ADD these lines:
+
+----------------------------------------------------
+1. APP CONFIGURATION
+----------------------------------------------------
+APP_NAME="Apple A Day"
+APP_ENV=local
+APP_KEY=base64:YOUR_EXISTING_KEY_DONT_CHANGE_THIS
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+----------------------------------------------------
+2. SESSION CONFIGURATION (CRITICAL FOR SANCTUM!)
+----------------------------------------------------
+SESSION_DRIVER=cookie
+SESSION_LIFETIME=120
+SESSION_DOMAIN=localhost
+SESSION_SECURE_COOKIE=false
+
+----------------------------------------------------
+3. SANCTUM CONFIGURATION (CRITICAL!)
+----------------------------------------------------
+SANCTUM_STATEFUL_DOMAINS=localhost:8000,127.0.0.1:8000,localhost,127.0.0.1
+
+----------------------------------------------------
+4. CORS CONFIGURATION
+----------------------------------------------------
+CORS_ALLOWED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+
+----------------------------------------------------
+5. DATABASE (Keep your existing values)
+----------------------------------------------------
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=apple_a_day
+DB_USERNAME=root
+DB_PASSWORD=
+
+=====================================================
+  AFTER UPDATING .env FILE, RUN THESE COMMANDS:
+=====================================================
+
+php artisan config:clear
+php artisan config:cache
+php artisan serve
+
+=====================================================
+  IMPORTANT NOTES:
+=====================================================
+
+1. DON'T change APP_KEY - keep your existing one
+2. SESSION_DOMAIN must be 'localhost' (not 'null')
+3. SESSION_DRIVER must be 'cookie' (not 'file')
+4. APP_URL must match your dev server URL
+5. SANCTUM_STATEFUL_DOMAINS - add localhost and 127.0.0.1
+
+=====================================================
+

@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply font-sans text-neutral;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-semibold text-gray-900;
+    }
+}
+
+@layer components {
+    /* Buttons */
+    .btn-primary {
+        @apply bg-brand-green hover:bg-green-600 text-white font-medium rounded-lg transition-all;
+    }
+    
+    .btn-secondary {
+        @apply bg-brand-orange hover:bg-orange-600 text-white font-medium rounded-lg transition-all;
+    }
+    
+    .btn-danger {
+        @apply bg-brand-red hover:bg-red-600 text-white font-medium rounded-lg transition-all;
+    }
+    
+    /* Badges */
+    .badge-success {
+        @apply bg-green-100 text-brand-green font-medium;
+    }
+    
+    .badge-warning {
+        @apply bg-orange-100 text-brand-orange font-medium;
+    }
+    
+    .badge-error {
+        @apply bg-red-100 text-brand-red font-medium;
+    }
+    
+    /* Cards */
+    .card {
+        @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow;
+    }
+    
+    /* Inputs */
+    .input, .select, .textarea {
+        @apply border-gray-200 focus:border-brand-green focus:ring-brand-green rounded-lg;
+    }
+    
+    /* Text Colors */
+    .text-primary {
+        @apply text-brand-green;
+    }
+    
+    .text-secondary {
+        @apply text-brand-gray;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
